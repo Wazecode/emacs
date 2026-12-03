@@ -26,6 +26,7 @@
 (when (file-exists-p custom-file)
   (load custom-file))
 
+;; highlight current line
 (global-hl-line-mode 1)
 
 ;; Add Melpa packages
@@ -48,3 +49,7 @@
 (global-set-key (kbd "C->") 'mc/mark-next-like-this)
 (global-set-key (kbd "C-<") 'mc/mark-previous-like-this)
 (global-set-key (kbd "C-c C-<") 'mc/mark-all-like-this)
+
+;;Org-Journal
+(setq org-journal-dir "~/Documents/Org/")
+(global-set-key (kbd "C-x j") 'org-journal-new-entry)
