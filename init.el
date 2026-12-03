@@ -18,9 +18,6 @@
 (load (expand-file-name "atom-one-dark-theme" user-emacs-directory))
 (load-theme 'atom-one-dark t)
 
-;;Font
-
-
 ;;no backup files
 (setq make-backup-files nil)
 
@@ -36,9 +33,18 @@
 (add-to-list 'package-archives
              '("melpa" . "https://melpa.org/packages/") t)
 
+;;Package settings
+
 ;; Web-Mode
 (add-to-list 'auto-mode-alist '("\\.ts\\'" . web-mode))
 (add-to-list 'auto-mode-alist '("\\.html?\\'" . web-mode))
 (add-to-list 'auto-mode-alist '("\\.css?\\'" . web-mode))
 (add-to-list 'auto-mode-alist '("\\.js\\'" . web-mode))
 (add-to-list 'auto-mode-alist '("\\.astro\\'" . web-mode))
+
+;;Mulitple Cursors
+(global-set-key (kbd "C-S-c C-S-c") 'mc/edit-lines)
+
+(global-set-key (kbd "C->") 'mc/mark-next-like-this)
+(global-set-key (kbd "C-<") 'mc/mark-previous-like-this)
+(global-set-key (kbd "C-c C-<") 'mc/mark-all-like-this)
